@@ -25,9 +25,10 @@ ONDEMUX_COMPLETE=/tmp/ondemux_complete
 make_ondemux_complete() {
 cat - >$ONDEMUX_COMPLETE <<EOF
 #!/bin/sh
+d=\$(date)
 for s in $*
 do
-	date > /dev/shm/AI.\$s.wf.fin
+	echo "\$d" > /dev/shm/AI.\$s.wf.fin
 done
 EOF
 chmod a+rx $ONDEMUX_COMPLETE
